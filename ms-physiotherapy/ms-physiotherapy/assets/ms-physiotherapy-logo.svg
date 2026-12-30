@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title description">
+  <title id="title">MS Physiotherapy logo</title>
+  <desc id="description">A blue rounded square with a white M and teal S.</desc>
+  <rect x="14" y="14" width="272" height="272" rx="82" fill="#195E96"/>
+  <rect x="14" y="14" width="272" height="272" rx="82" fill="none" stroke="#FFFFFF" stroke-width="0"/>
+  <path d="M63 205V100c0-7 9-10 14-5l43 58 43-58c5-7 15-3 15 5v105"
+        fill="none" stroke="#FFFFFF" stroke-width="20"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M231 118c-8-17-24-25-43-25-23 0-39 13-39 32 0 17 12 27 36 34 24 7 38 15 38 34 0 20-18 34-43 34-19 0-34-8-44-24"
+        fill="none" stroke="#70CFCB" stroke-width="20"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
