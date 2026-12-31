@@ -16,6 +16,7 @@
   const mobileLinks = document.querySelectorAll('.mobile-nav-link, #mobile-book-btn');
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
   const currentYearEl = document.getElementById('current-year');
+  const clinicWhatsappNumber = '918887504381';
 
   if (currentYearEl) {
     currentYearEl.textContent = String(new Date().getFullYear());
@@ -108,7 +109,49 @@
      Scroll Reveal Animations (respecting reduced motion)
      -------------------------------------------------------------------------- */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealItems = document.querySelectorAll('.reveal');
+  const reviewsTrack = document.getElementById('reviews-track');
+  const reviewGroup = reviewsTrack?.querySelector('.review-group');
+
+  if (reviewsTrack && reviewGroup) {
+    const duplicateGroup = reviewGroup.cloneNode(true);
+    duplicateGroup.classList.add('review-group-clone');
+    duplicateGroup.setAttribute('aria-hidden', 'true');
+    duplicateGroup.querySelectorAll('.reveal').forEach((item) => {
+      item.classList.remove('reveal');
+      item.classList.add('is-visible');
+    });
+    reviewsTrack.append(duplicateGroup);
+  }
+
+  const revealGroups = document.querySelectorAll(
+    '.hero-content, .hero-media, .services-grid, .why-list, ' +
+      '.process-steps, .about-values, .contact-grid, .footer-grid'
+  );
+
+  document.querySelectorAll('.hero-content, .hero-media').forEach((item) => {
+    item.classList.add('reveal');
+  });
+
+  revealGroups.forEach((group) => {
+    Array.from(group.children).forEach((item, index) => {
+      item.style.setProperty('--reveal-order', String(Math.min(index, 4)));
+      item.classList.add('reveal');
+    });
+  });
+
+  document.querySelectorAll('.section-title, .hero-title').forEach((heading) => {
+    heading.classList.add('reveal', 'reveal-heading');
+  });
+
+  document.querySelectorAll('.image-frame, .hero-image-frame').forEach((frame) => {
+    frame.classList.add('reveal-image');
+  });
+
+  document.querySelectorAll('.hero-pillars li, .service-list li').forEach((item, index) => {
+    item.style.setProperty('--reveal-order', String(index % 4));
+  });
+
+  const revealItems = document.querySelectorAll('.reveal, .reveal-image');
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window && revealItems.length > 0) {
     document.documentElement.classList.add('js-motion');
@@ -278,11 +321,15 @@
         messageVal ? `Notes: ${messageVal}` : null,
       ].filter(Boolean);
 
+      const whatsappUrl = `https://web.whatsapp.com/send?phone=${clinicWhatsappNumber}&text=${encodeURIComponent(
+        whatsappLines.join('\n')
+      )}`;
+
       if (confirmationWhatsappLink) {
-        confirmationWhatsappLink.href = `https://wa.me/910000000000?text=${encodeURIComponent(
-          whatsappLines.join('\n')
-        )}`;
+        confirmationWhatsappLink.href = whatsappUrl;
       }
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
       form.hidden = true;
       if (confirmationPanel) {
