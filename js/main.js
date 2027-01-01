@@ -1,5 +1,5 @@
 /**
- * MS Physiotherapy — Single-Page Interactive Behaviors
+ * M.S. Physiotherapy — Single-Page Interactive Behaviors
  * Handles mobile menu drawer, active section highlighting, scroll reveals,
  * FAQ accordion, service pre-selection, and appointment form validation.
  */
@@ -9,6 +9,7 @@
 
   const header = document.getElementById('site-header');
   const backToTopBtn = document.getElementById('back-to-top');
+  const mobileActionBar = document.querySelector('.mobile-action-bar');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const mobileNavClose = document.getElementById('mobile-nav-close');
@@ -32,6 +33,9 @@
     }
     if (backToTopBtn) {
       backToTopBtn.classList.toggle('visible', y > 520);
+    }
+    if (mobileActionBar) {
+      mobileActionBar.classList.toggle('is-visible', y > 520);
     }
   }
 
@@ -255,6 +259,36 @@
     const timeSelect = document.getElementById('preferred-time');
     const messageInput = document.getElementById('message');
 
+    if (dateInput && timeSelect) {
+      const standardTimeOptions = Array.from(timeSelect.options)
+        .slice(1)
+        .map((option) => option.cloneNode(true));
+
+      dateInput.addEventListener('change', () => {
+        const selectedTime = timeSelect.value;
+        const selectedDate = dateInput.value;
+        const isSunday =
+          selectedDate && new Date(`${selectedDate}T00:00:00`).getDay() === 0;
+
+        timeSelect.options.length = 1;
+
+        if (isSunday) {
+          const sundaySlot = 'Sunday (10:00 AM – 12:30 PM)';
+          timeSelect.add(new Option(sundaySlot, sundaySlot));
+        } else {
+          standardTimeOptions.forEach((option) => {
+            timeSelect.add(option.cloneNode(true));
+          });
+        }
+
+        if (Array.from(timeSelect.options).some((option) => option.value === selectedTime)) {
+          timeSelect.value = selectedTime;
+        } else {
+          timeSelect.value = '';
+        }
+      });
+    }
+
     nameInput?.addEventListener('input', () => clearFieldError(nameInput, 'error-full-name'));
     phoneInput?.addEventListener('input', () => clearFieldError(phoneInput, 'error-phone'));
     emailInput?.addEventListener('input', () => clearFieldError(emailInput, 'error-email'));
@@ -311,7 +345,7 @@
       }
 
       const whatsappLines = [
-        'Hello MS Physiotherapy, I would like to request an appointment.',
+        'Hello M.S. Physiotherapy, I would like to request an appointment.',
         `Name: ${nameVal}`,
         `Phone: ${phoneVal}`,
         emailVal ? `Email: ${emailVal}` : null,
